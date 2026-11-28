@@ -31,18 +31,6 @@
 
 #pragma once
 
-#if WITH_ANANKE_LOG_HXLB
-#include "Macros/AnankeCoreLoggingMacros.h"
-#endif
-
-#if WITH_ANANKE_LOG_HXLB
-#define HXLB_LOG(CategoryName, Verbosity, Format, ...) ANANKE_LOG(CategoryName, Verbosity, Format, ##__VA_ARGS__)
-#else
+// Overwrite to use your own custom logger...
 #define HXLB_LOG(CategoryName, Verbosity, Format, ...) UE_LOG(CategoryName, Verbosity, Format, ##__VA_ARGS__)
-#endif
-
-#if WITH_ANANKE_LOG_HXLB
-#define HXLB_LOG_OBJECT(TargetObject, CategoryName, Verbosity, Format, ...) ANANKE_LOG_OBJECT(TargetObject, CategoryName, Verbosity, Format, ##__VA_ARGS__)
-#else
 #define HXLB_LOG_OBJECT(TargetObject, CategoryName, Verbosity, Format, ...) UE_LOG(CategoryName, Verbosity, Format, ##__VA_ARGS__)
-#endif

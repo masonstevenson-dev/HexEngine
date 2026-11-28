@@ -35,7 +35,6 @@ public class HexLibRuntime : ModuleRules
 {
 	public HexLibRuntime(ReadOnlyTargetRules Target) : base(Target)
 	{
-		bUseAnankeLog = true;
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 
 		// UnityBuild is disabled because enabling it can temporarily hide errors caused by missing #includes- and then
@@ -45,15 +44,6 @@ public class HexLibRuntime : ModuleRules
 #else
 		bFasterWithoutUnity = true;
 #endif
-
-		if (bUseAnankeLog)
-		{
-			PublicDefinitions.Add("WITH_ANANKE_LOG_HXLB=1");
-		}
-		else
-		{
-			PublicDefinitions.Add("WITH_ANANKE_LOG_HXLB=0");
-		}
 		
 		PublicIncludePaths.AddRange(
 			new string[] {
@@ -79,16 +69,6 @@ public class HexLibRuntime : ModuleRules
 				"RenderCore",
 			}
 		);
-			
-		if (bUseAnankeLog)
-		{
-			PublicDependencyModuleNames.AddRange(
-				new string[]
-				{
-					"AnankeCoreRuntime",
-				}
-			);
-		}
 		
 		PrivateDependencyModuleNames.AddRange(
 			new string[]
@@ -102,7 +82,6 @@ public class HexLibRuntime : ModuleRules
 			}
 		);
 		
-		
 		DynamicallyLoadedModuleNames.AddRange(
 			new string[]
 			{
@@ -110,6 +89,4 @@ public class HexLibRuntime : ModuleRules
 			}
 		);
 	}
-	
-	public bool bUseAnankeLog { get; set; }
 }

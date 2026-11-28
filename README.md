@@ -16,13 +16,7 @@ If you are interested in making your own hexgrid projection, I recommend using t
 
 ## Supported Engine Versions
 
-HexEngine currently supports **UE 5.4.**
-
-<br>
-
-## Required Plugins
-
-This plugin uses my [AnankeCore](https://github.com/masonstevenson-dev/AnankeCore) plugin for logging. You can either install that plugin, or revert the logging back to standard UE logging by flipping the `bUseAnankeLogging` flag to false in `HexLibRuntime.Build.cs` and `HexLibEditor.Build.cs`.
+HexEngine currently supports **UE 5.8.**
 
 <br>
 
