@@ -35,7 +35,6 @@ public class HexLibEditor : ModuleRules
 {
 	public HexLibEditor(ReadOnlyTargetRules Target) : base(Target)
 	{
-		bUseAnankeLog = true;
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 	
 		// UnityBuild is disabled because enabling it can temporarily hide errors caused by missing #includes- and then
@@ -77,16 +76,6 @@ public class HexLibEditor : ModuleRules
 				// Development Only Dependencies (comment these out for UE Marketplace builds)
 				// "AnankeCoreRuntime",
 			});
-			
-		if (bUseAnankeLog)
-		{
-			PublicDependencyModuleNames.AddRange(
-				new string[]
-				{
-					"AnankeCoreRuntime",
-				}
-			);
-		}
 		
 		PrivateDependencyModuleNames.AddRange(
 			new string[]
@@ -119,6 +108,4 @@ public class HexLibEditor : ModuleRules
 			}
 		);
 	}
-	
-	public bool bUseAnankeLog { get; set; }
 }
